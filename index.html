@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New&family=Dancing+Script&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin:0; padding:0; font-family:'Scheherazade New',serif; text-align:center; color:#fff;
+      background:linear-gradient(135deg,#000000,#2e0854); background-size:400% 400%;
+      animation:gradientBG 15s ease infinite; overflow:hidden; min-height:100vh;
+    }
+    @keyframes gradientBG {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    #passwordScreen {
+      position:fixed; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:999;
+    }
+    #passwordScreen h2 {font-family:'Dancing Script',cursive; font-size:32px; margin-bottom:20px; color:#fff}
+    #passwordInput {padding:12px; font-size:18px; border-radius:10px; border:none; text-align:center}
+    #passwordButton {
+      margin-top:15px; padding:10px 25px; font-size:18px; border:none; border-radius:10px;
+      background:#a64ca6; color:#fff; cursor:pointer; font-family:'Dancing Script',cursive;
+      box-shadow:0 0 15px rgba(166,76,166,0.7); /* بنفسجي خفيف */
+    }
+
+    .heart {position:fixed; bottom:-20px; color:#a64ca6; font-size:20px; animation:floatUp 8s linear forwards; z-index:-1}
+    @keyframes floatUp {0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh);opacity:0}}
+
+    .hidden{opacity:0} .visible{opacity:1;transition:opacity 1.2s ease}
+
+    .frame {
+      display:inline-block; margin-top:40px; margin-bottom:20px; border-radius:25px; overflow:hidden;
+      box-shadow:0 0 30px #fff; /* توهج أبيض للفريم */
+      width:380px; max-width:90%; opacity:0; transform:scale(0.85);
+      transition:opacity 1.6s ease,transform 1.6s ease;
+    }
+    .frame.show{opacity:1;transform:scale(1)} .frame img{width:100%;height:auto;display:block}
+
+    .relationship,.countdown,.poem,.final {color:#fff;opacity:0;transition:opacity 1.2s ease;text-shadow:none}
+    .relationship.show,.countdown.show,.poem.show,.final.show{opacity:1}
+    .relationship{font-family:'Dancing Script',cursive;font-size:26px;margin-top:15px}
+    .countdown{font-family:'Dancing Script',cursive;font-size:22px;margin-top:10px}
+    .poem{font-size:28px;line-height:2;min-height:250px;margin-top:20px}
+    .final{font-family:'Great Vibes',cursive;font-size:32px;margin-top:20px}
+  </style>
+</head>
+<body>
+  <div id="passwordScreen">
+    <h2>💜 Enter Password 💜</h2>
+    <input type="password" id="passwordInput" placeholder="Password" autocomplete="off">
+    <button id="passwordButton" type="button">Enter</button>
+  </div>
+
+  <div id="mainContent" class="hidden">
+    <div class="frame" id="eyeFrame">
+      <img src="https://i.ibb.co/LXrydkx9/76f021b1555e143add41c3e25f3c3fb3.jpg" alt="Eyes">
+    </div>
+    <div class="relationship" id="relationship">✨ Since we were together ✨</div>
+    <div class="countdown" id="countdown"></div>
+    <div class="poem" id="poem"></div>
+    <div class="final" id="final"></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      setInterval(createHeart,600)
+      const passwordInput=document.getElementById("passwordInput")
+      const passwordButton=document.getElementById("passwordButton")
+      passwordInput.addEventListener("keydown",e=>{if(e.key==="Enter")handlePassword()})
+      passwordButton.addEventListener("click",handlePassword)
+      function handlePassword(){
+        const input=passwordInput.value.trim()
+        if(input==="malak"){
+          document.getElementById("passwordScreen").style.display="none"
+          const main=document.getElementById("mainContent")
+          main.classList.remove("hidden");main.classList.add("visible")
+          setTimeout(()=>document.getElementById("eyeFrame").classList.add("show"),300)
+          setTimeout(()=>document.getElementById("relationship").classList.add("show"),1200)
+          setTimeout(()=>document.getElementById("countdown").classList.add("show"),1600)
+          setTimeout(()=>document.getElementById("poem").classList.add("show"),2000)
+          setTimeout(()=>document.getElementById("final").classList.add("show"),3000)
+          startWebsite()
+        }else{alert("Wrong password!");passwordInput.focus()}
+      }
+    })
+    function startWebsite(){
+      const poemLines=[
+        "عيونك نور يملأ قلبي،",
+        "فيها الأمان وفيها حبي،",
+        "عيناك بحر ولم أبلغ سواحله،",
+        "بل تهت فيه وضيعت اتجاهاتي."
+      ]
+      let index=0;const poemDiv=document.getElementById("poem");const finalDiv=document.getElementById("final")
+      function showLine(){
+        if(index<poemLines.length){
+          let line=poemLines[index];let i=0
+          let interval=setInterval(()=>{
+            poemDiv.innerHTML+=line[i];i++
+            if(i===line.length){clearInterval(interval);poemDiv.innerHTML+="<br>";index++;setTimeout(showLine,900)}
+          },100)
+        }else{showFinalText("I love you, Malak ✨")}
+      }
+      showLine()
+      function showFinalText(text){
+        finalDiv.textContent="";let chars=text.split("");let i=0
+        function typeChar(){finalDiv.textContent+=chars[i];i++;if(i<chars.length)setTimeout(typeChar,150)}
+        typeChar()
+      }
+      const startDate=new Date("2023-01-01T00:00:00")
+      function updateCountdown(){
+        const now=new Date();const diff=now-startDate
+        const days=Math.floor(diff/(1000*60*60*24))
+        const hours=Math.floor((diff/(1000*60*60))%24)
+        const minutes=Math.floor((diff/(1000*60))%60)
+        const seconds=Math.floor((diff/1000)%60)
+        document.getElementById("countdown").textContent=`${days} days ${hours}h ${minutes}m ${seconds}s`
+      }
+      setInterval(updateCountdown,1000);updateCountdown()
+    }
+    function createHeart(){
+      const heart=document.createElement("div")
+      heart.className="heart";heart.textContent="💜"
+      heart.style.left=Math.random()*window.innerWidth+"px"
+      heart.style.fontSize=(16+Math.random()*6)+"px"
+      heart.style.animationDuration=(6+Math.random()*4)+"s"
+      heart.style.color="#a64ca6"
+      document.body.appendChild(heart)
+      setTimeout(()=>heart.remove(),10000)
+    }
+  </script>
+</body>
+</html>
